@@ -1,0 +1,59 @@
+# Smart SGPA/CGPA Calculator (10-point grading scale)
+
+GRADE_POINTS = {
+    "O": 10,
+    "A+": 9,
+    "A": 8,
+    "B+": 7,
+    "B": 6,
+    "C": 5,
+    "P": 4,
+    "F": 0
+}
+
+def get_valid_credits():
+    while True:
+        try:
+            credits = float(input("Enter subject credits: "))
+            if credits <= 0:
+                print("Credits must be greater than 0.")
+                continue
+            return credits
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+def get_valid_grade():
+    while True:
+        grade = input("Enter grade (O, A+, A, B+, B, C, P, F): ").strip().upper()
+        if grade in GRADE_POINTS:
+            return grade, GRADE_POINTS[grade]
+        print("Invalid grade! Please choose from O, A+, A, B+, B, C, P, F.")
+
+def main():
+    print("=== Smart SGPA Calculator ===")
+    total_credits = 0.0
+    total_points = 0.0
+
+    while True:
+        subject = input("\nEnter subject name (or type 'done' to calculate): ").strip()
+        if subject.lower() == "done":
+            break
+
+        credits = get_valid_credits()
+        grade, point = get_valid_grade()
+
+        total_credits += credits
+        total_points += credits * point
+        print(f"Added: {subject} ({credits} cr, Grade {grade} -> {point} pts)")
+
+    if total_credits == 0:
+        print("\nNo subjects entered. Goodbye!")
+        return
+
+    sgpa = round(total_points / total_credits, 2)
+    print("\n--- Result ---")
+    print(f"Total Credits: {total_credits}")
+    print(f"Your SGPA: {sgpa} / 10.0")
+
+if __name__ == "__main__":
+    main()
